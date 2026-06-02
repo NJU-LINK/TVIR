@@ -96,11 +96,11 @@ Focus:
 - Correct identification of subject, variables, and visible relationships.
 
 Scoring:
-- **9-10** – Perfect match. The caption correctly identifies what the figure is (e.g., chart/diagram/photo), names the key entities/components/variables, and accurately describes the visible content. All claims are consistent with the figure.
-- **7-8** – High accuracy. The main identification and description are correct; minor visible elements are omitted or slightly under-specified, but nothing is wrong or misleading.
-- **5-6** – Partial match. The caption is too generic or incomplete: it roughly matches the topic, but misses key visible elements needed to understand what is shown.
-- **3-4** – Low accuracy. The caption refers to related but materially different content (e.g., wrong type of figure, wrong components/variables, or mischaracterized relationship/comparison).
-- **1-2** – Contradiction. The caption describes content not present in the figure, or asserts relationships/structures/process steps that are clearly contradicted by what is shown.
+- **9-10 – Perfect match**: The caption correctly identifies what the figure is (e.g., chart/diagram/photo), names the key entities/components/variables, and accurately describes the visible content. All claims are consistent with the figure.
+- **7-8 – High accuracy**: The main identification and description are correct; minor visible elements are omitted or slightly under-specified, but nothing is wrong or misleading.
+- **5-6 – Partial match**: The caption is too generic or incomplete: it roughly matches the topic, but misses key visible elements needed to understand what is shown.
+- **3-4 – Low accuracy**: The caption refers to related but materially different content (e.g., wrong type of figure, wrong components/variables, or mischaracterized relationship/comparison).
+- **1-2 – Contradiction**: The caption describes content not present in the figure, or asserts relationships/structures/process steps that are clearly contradicted by what is shown.
 
 **2. Minimum Necessary Information**
 *Using only the figure and this caption, can a reader correctly interpret what is shown? Does the caption provide the **minimum necessary** information given the figure’s complexity (no less, no more)?*
@@ -111,11 +111,11 @@ Focus:
 - A caption can be short and still score high if the figure is self-explanatory. A longer caption scores high only if the added details are necessary to remove ambiguity for this specific figure.
 
 Scoring:
-- **9–10** – Minimally sufficient and perfectly calibrated. The caption provides just enough information for correct interpretation (given the figure), with little or no ambiguity, and without redundant listing or filler content.
-- **7–8** – Sufficient with minor inefficiency. Interpretation is possible without the main text; one small clarification is missing **or** there is a small amount of unnecessary detail, but overall still clear.
-- **5–6** – Borderline. The caption misses 1–2 key clarifications needed to interpret the figure **or** includes noticeable non-essential detail that does not improve interpretability; a reader may need the main text.
-- **3–4** – Insufficient or bloated. Multiple necessary clarifications are missing **and/or** the caption is mostly verbose filler, leading to confusion or ambiguity.
-- **1–2** – Not usable. The caption is too vague/empty to interpret the figure, or is largely irrelevant to what is shown, making independent interpretation impossible.
+- **9–10 – Minimally sufficient and perfectly calibrated**: The caption provides just enough information for correct interpretation (given the figure), with little or no ambiguity, and without redundant listing or filler content.
+- **7–8 – Sufficient with minor inefficiency**: Interpretation is possible without the main text; one small clarification is missing **or** there is a small amount of unnecessary detail, but overall still clear.
+- **5–6 – Borderline**: The caption misses 1–2 key clarifications needed to interpret the figure **or** includes noticeable non-essential detail that does not improve interpretability; a reader may need the main text.
+- **3–4 – Insufficient or bloated**: Multiple necessary clarifications are missing **and/or** the caption is mostly verbose filler, leading to confusion or ambiguity.
+- **1–2 – Not usable**: The caption is too vague/empty to interpret the figure, or is largely irrelevant to what is shown, making independent interpretation impossible.
 
 **3. Clarity & Readability**
 *Is the caption written in clear and accessible language that is easy to understand?*
@@ -126,11 +126,11 @@ Focus:
 - Easy to parse and understand on first reading.
 
 Scoring:
-- **9-10** – Highly clear. The caption uses straightforward, direct language that is immediately understandable. Technical terms are either avoided or clearly defined. No ambiguous phrasing.
-- **7-8** – Clear. Generally easy to understand with minor issues (e.g., one slightly complex sentence or undefined term that doesn't significantly hinder comprehension).
-- **5-6** – Moderately clear. Contains some unclear phrasing, unnecessary complexity, or undefined jargon that requires re-reading or may confuse readers.
-- **3-4** – Unclear. Multiple confusing sentences, heavy jargon without explanation, or overly complex language that obscures the main point.
-- **1-2** – Incomprehensible. The caption is so poorly written, convoluted, or jargon-heavy that readers would struggle to understand what is being described.
+- **9-10 – Highly clear**: The caption uses straightforward, direct language that is immediately understandable. Technical terms are either avoided or clearly defined. No ambiguous phrasing.
+- **7-8 – Clear**: Generally easy to understand with minor issues (e.g., one slightly complex sentence or undefined term that doesn't significantly hinder comprehension).
+- **5-6 – Moderately clear**: Contains some unclear phrasing, unnecessary complexity, or undefined jargon that requires re-reading or may confuse readers.
+- **3-4 – Unclear**: Multiple confusing sentences, heavy jargon without explanation, or overly complex language that obscures the main point.
+- **1-2 – Incomprehensible**: The caption is so poorly written, convoluted, or jargon-heavy that readers would struggle to understand what is being described.
 
 IMPORTANT GUIDELINES:
 - You must primarily compare the **Caption** against the **Visual Evidence** in the **Figure**.  

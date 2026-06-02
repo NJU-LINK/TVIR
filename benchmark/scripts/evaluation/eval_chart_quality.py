@@ -86,30 +86,20 @@ EVALUATION SCORING CRITERIA:
 CHECKLIST ITEMS TO EVALUATE:
 
 **A. Layout & Structure**
-1. **No Overlap**
-All text elements (titles, legends, axis labels, tick labels, annotations, data labels) and graphic elements do not overlap with each other or with the core data visualization components.
-2. **No Misalignment**
-Elements that should align (axis lines, tick marks with tick labels, legend markers with legend text, subplot panels in a grid) are consistently aligned, without clear, unintended offset or irregular positioning.
-3. **Complete Visibility**
-All chart content is fully visible within the canvas boundaries, with no elements cut off, clipped, or extending beyond the viewable area.
-4. **Balanced Spatial Composition**
-The chart's overall composition is balanced; the plot area, titles, legends, and annotations occupy appropriate proportions of the canvas; whitespace is distributed reasonably, appearing neither cramped nor empty.
+1. **No Overlap**: All text elements (titles, legends, axis labels, tick labels, annotations, data labels) and graphic elements do not overlap with each other or with the core data visualization components.
+2. **No Misalignment**: Elements that should align (axis lines, tick marks with tick labels, legend markers with legend text, subplot panels in a grid) are consistently aligned, without clear, unintended offset or irregular positioning.
+3. **Complete Visibility**: All chart content is fully visible within the canvas boundaries, with no elements cut off, clipped, or extending beyond the viewable area.
+4. **Balanced Spatial Composition**: The chart's overall composition is balanced; the plot area, titles, legends, and annotations occupy appropriate proportions of the canvas; whitespace is distributed reasonably, appearing neither cramped nor empty.
 
 **B. Readability**  
-5. **Appropriate Text-to-Chart Proportion**
-Text elements (titles, legends, axis labels, tick labels, data labels) are proportionate to the chart’s visual elements: text is neither dominating the plot area nor so small relative to marks/axes that it harms readability.
-6. **Readable Contrast & Distinguishability**
-Text is clearly readable against the background, and different series/categories are visually distinguishable. Fail if low contrast or overly similar colors make text or categories hard to read/identify.
-7. **Correct Text Rendering**
-All characters, symbols, and numbers are displayed correctly, without encoding errors, missing glyphs, or rendering issues.
+5. **Appropriate Text-to-Chart Proportion**: Text elements (titles, legends, axis labels, tick labels, data labels) are proportionate to the chart’s visual elements: text is neither dominating the plot area nor so small relative to marks/axes that it harms readability.
+6. **Readable Contrast & Distinguishability**: Text is clearly readable against the background, and different series/categories are visually distinguishable. Fail if low contrast or overly similar colors make text or categories hard to read/identify.
+7. **Correct Text Rendering**: All characters, symbols, and numbers are displayed correctly, without encoding errors, missing glyphs, or rendering issues.
 
 **C. Conciseness**
-8. **No Excessive Decoration**
-The chart does not contain distracting or excessive decorative elements; all visual effects are restrained and purposeful, enhancing rather than obscuring data readability.
-9. **No Information Overload**
-The number of visual elements in the chart is not excessive; the chart avoids being too dense or overcrowded, which would cause difficulty in interpretation.
-10. **No Redundant Labels**
-Labels are used efficiently; the same information is not repeated or presented redundantly in ways that create visual clutter.
+8. **No Excessive Decoration**: The chart does not contain distracting or excessive decorative elements; all visual effects are restrained and purposeful, enhancing rather than obscuring data readability.
+9. **No Information Overload**: The number of visual elements in the chart is not excessive; the chart avoids being too dense or overcrowded, which would cause difficulty in interpretation.
+10. **No Redundant Labels**: Labels are used efficiently; the same information is not repeated or presented redundantly in ways that create visual clutter.
 
 OUTPUT FORMAT:
 Respond with a JSON object. Do not add markdown code blocks (like ```json) around the output.

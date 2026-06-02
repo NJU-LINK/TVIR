@@ -70,14 +70,14 @@ An **contradiction (issue)** exists when two or more statements in the report, t
 
 You must consider both:
 
-1. **Factual contradictions**
+**1. Factual contradictions**
 Examples include, but are not limited to:
 - The same quantity (e.g., sample size, number of companies, growth rate, percentage, etc.) is given conflicting values with no explanation (e.g., no mention of different subsamples, filtering, or time points).  
 - The same time period, region/market, or population/scope is described differently in different places for what is clearly the same analysis or dataset.  
 - The same dataset’s source or status (complete vs missing/bias, etc.) is described in mutually conflicting ways for the same stage of analysis.  
 - The same result (same metric, same time period) is described with opposite trends or directions in different parts of the text (e.g., “increasing” vs “decreasing”) without clarification.
 
-2. **Logical contradictions**
+**2. Logical contradictions**
 Examples include, but are not limited to:
 - The report states an explicit premise, assumption, or applicability condition, and later reasoning or conclusions clearly violate that premise under the same context.  
 - The report gives a certain judgment/evaluation of a model, strategy, or view in one place and later uses an opposite characterization of the same item in the same context, without new evidence or conditions.  
@@ -120,7 +120,7 @@ Please respond with a JSON object. Do not add markdown code blocks (like ```json
     print("🤖 Evaluating factual and logical consistency of the research report...")
 
     user_prompt = f"""
-Please evaluate the **Factual & Logical Consistency** of the following research report based on the provided rubric.
+Please evaluate the Factual & Logical Consistency of the following research report based on the provided rubric.
 
 <research_report>
 {report_content}
