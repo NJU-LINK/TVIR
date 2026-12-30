@@ -28,6 +28,7 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/leaderboard.css" />
   </head>
   <body>
     <!-- Navigation -->
@@ -42,11 +43,14 @@
           <li><a href="#motivation">Motivation</a></li>
           <li><a href="#benchmark">Benchmark</a></li>
           <li><a href="#agent">Agent</a></li>
-          <li><a href="#results">Results</a></li>
+          <li><a href="#leaderboard">Leaderboard</a></li>
+          <li><a href="#analysis">Analysis</a></li>
           <li><a href="#citation">Citation</a></li>
         </ul>
-        <button class="nav-toggle" aria-label="Toggle navigation">
-          <i class="fas fa-bars"></i>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M2 5h20M2 12h20M2 19h20" />
+          </svg>
         </button>
       </div>
     </nav>
@@ -101,7 +105,7 @@
               <span class="stat-label">Domains</span>
             </div>
             <div class="stat-item">
-              <span class="stat-number">9</span>
+              <span class="stat-number" id="system-count"></span>
               <span class="stat-label">Systems Evaluated</span>
             </div>
             <div class="stat-item">
@@ -338,6 +342,7 @@
 
         <!-- Evaluation Framework -->
         <div
+          id="evaluation"
           class="evaluation-framework"
           data-aos="fade-up"
           data-aos-delay="350"
@@ -464,214 +469,69 @@
       </div>
     </section>
 
-    <!-- Results Section -->
-    <section id="results" class="section">
+    <!-- Leaderboard -->
+    <section id="leaderboard" class="section" aria-labelledby="board-title">
+      <div class="container">
+        <div id="results"></div>
+        <h2 id="board-title" class="section-title" data-aos="fade-up">
+          <i class="fas fa-trophy" aria-hidden="true"></i>
+          Leaderboard
+        </h2>
+        <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+          Textual and visual assessment of deep research reports across 100 TVIR-Bench tasks.
+        </p>
+
+        <div class="board-panel" data-aos="fade-up" data-aos-delay="150">
+          <div class="board-scroll" tabindex="0" role="region" aria-label="Scrollable leaderboard">
+            <table aria-label="TVIR-Bench system scores" aria-describedby="score-note">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="board-footer">
+            <p id="score-note">
+              The best score is shown in <strong>bold</strong> and the second-best is <u>underlined</u> for each metric.
+            </p>
+            <button id="submit-results" aria-haspopup="dialog">
+              <i class="fas fa-paper-plane" aria-hidden="true"></i>
+              Submit Results
+            </button>
+          </div>
+        </div>
+        <dialog id="submission" aria-labelledby="submission-title">
+          <form method="dialog"><button aria-label="Close">×</button></form>
+          <h3 id="submission-title">Submit Results</h3>
+          <p>Run the <a href="https://github.com/NJU-LINK/TVIR#running-benchmark-evaluation" target="_blank" rel="noopener">TVIR-Bench evaluation</a>
+            on all 100 tasks. Email the TVIR team with the following details for review.</p>
+          <ul>
+            <li>System name, version, team and project or paper link</li>
+            <li>Overall, TA, VA and the ten individual metric scores</li>
+            <li>Evaluation script version, judge model and a link to the evaluation outputs</li>
+          </ul>
+          <a href="mailto:maxinkai@smail.nju.edu.cn?subject=TVIR-Bench%20Leaderboard%20Submission">maxinkai@smail.nju.edu.cn ↗</a>
+        </dialog>
+        <noscript>Enable JavaScript to explore the leaderboard or see the <a href="https://github.com/NJU-LINK/TVIR#-main-results">paper results on GitHub</a>.</noscript>
+      </div>
+    </section>
+
+    <!-- Analysis from the original paper -->
+    <section id="analysis" class="section section-alt">
       <div class="container">
         <h2 class="section-title" data-aos="fade-up">
           <i class="fas fa-chart-line"></i>
-          Experimental Results
+          Analysis
         </h2>
-
-        <!-- Main Results Table -->
-        <div
-          class="results-table-container"
-          data-aos="fade-up"
-          data-aos-delay="100"
-        >
-          <h3 class="subsection-title">Main Results</h3>
-          <div class="table-wrapper">
-            <table class="results-table">
-              <thead>
-                <tr>
-                  <th rowspan="2">Model</th>
-                  <th colspan="3">Aggregate</th>
-                  <th colspan="5">Textual Assessment</th>
-                  <th colspan="5">Visual Assessment</th>
-                </tr>
-                <tr>
-                  <th>Overall</th>
-                  <th>TA</th>
-                  <th>VA</th>
-                  <th>CS</th>
-                  <th>IA</th>
-                  <th>WQ</th>
-                  <th>ADB</th>
-                  <th>FLC</th>
-                  <th>FQ</th>
-                  <th>MC</th>
-                  <th>FCQ</th>
-                  <th>FCI</th>
-                  <th>CSC</th>
-                </tr>
-              </thead>
-              <tbody>
-                <!-- TVIR-Agent Variants (Ours) - Highest scores first -->
-                <tr class="highlight-row">
-                  <td><strong>TVIR-Agent (Claude-4.5-Sonnet)</strong></td>
-                  <td class="best">74.44</td>
-                  <td>70.12</td>
-                  <td class="best">78.76</td>
-                  <td>51.20</td>
-                  <td>81.09</td>
-                  <td>69.88</td>
-                  <td class="best">72.22</td>
-                  <td>76.20</td>
-                  <td>87.17</td>
-                  <td class="best">77.80</td>
-                  <td class="best">74.49</td>
-                  <td class="best">76.75</td>
-                  <td>77.58</td>
-                </tr>
-                <tr class="highlight-row">
-                  <td><strong>TVIR-Agent (Qwen3-Max)</strong></td>
-                  <td>73.53</td>
-                  <td>70.03</td>
-                  <td>77.03</td>
-                  <td>53.68</td>
-                  <td>76.69</td>
-                  <td>69.30</td>
-                  <td>67.48</td>
-                  <td>83.00</td>
-                  <td>91.71</td>
-                  <td>67.80</td>
-                  <td>72.44</td>
-                  <td>74.56</td>
-                  <td class="best">78.63</td>
-                </tr>
-                <tr class="highlight-row">
-                  <td><strong>TVIR-Agent (GLM-4.7)</strong></td>
-                  <td>72.62</td>
-                  <td class="best">71.64</td>
-                  <td>73.61</td>
-                  <td class="best">68.64</td>
-                  <td>71.98</td>
-                  <td>69.20</td>
-                  <td>68.16</td>
-                  <td>80.20</td>
-                  <td>84.61</td>
-                  <td>62.55</td>
-                  <td>70.13</td>
-                  <td>73.39</td>
-                  <td>77.35</td>
-                </tr>
-                <!-- Commercial Closed-Source Systems -->
-                <tr>
-                  <td>Manus-1.6</td>
-                  <td>69.73</td>
-                  <td>69.42</td>
-                  <td>70.04</td>
-                  <td>45.57</td>
-                  <td>74.12</td>
-                  <td class="best">72.15</td>
-                  <td>62.84</td>
-                  <td class="best">92.40</td>
-                  <td>86.27</td>
-                  <td>70.75</td>
-                  <td>66.14</td>
-                  <td>71.03</td>
-                  <td>56.02</td>
-                </tr>
-                <tr>
-                  <td>Claude-4.5-Sonnet w/Search</td>
-                  <td>68.72</td>
-                  <td>70.15</td>
-                  <td>67.30</td>
-                  <td>47.53</td>
-                  <td>79.32</td>
-                  <td>69.37</td>
-                  <td>70.52</td>
-                  <td>84.00</td>
-                  <td>90.24</td>
-                  <td>63.85</td>
-                  <td>61.47</td>
-                  <td>53.43</td>
-                  <td>67.49</td>
-                </tr>
-                <tr>
-                  <td>Genspark Deep Research</td>
-                  <td>66.99</td>
-                  <td>68.70</td>
-                  <td>65.29</td>
-                  <td>35.27</td>
-                  <td class="best">83.71</td>
-                  <td>69.28</td>
-                  <td>70.64</td>
-                  <td>84.60</td>
-                  <td class="best">92.87</td>
-                  <td>70.70</td>
-                  <td>63.58</td>
-                  <td>59.00</td>
-                  <td>40.28</td>
-                </tr>
-                <tr>
-                  <td>Perplexity Deep Research</td>
-                  <td>61.20</td>
-                  <td>68.95</td>
-                  <td>53.46</td>
-                  <td>44.60</td>
-                  <td>81.03</td>
-                  <td>67.60</td>
-                  <td>70.64</td>
-                  <td>80.90</td>
-                  <td>73.62</td>
-                  <td>62.90</td>
-                  <td>59.02</td>
-                  <td>63.41</td>
-                  <td>8.35</td>
-                </tr>
-                <tr>
-                  <td>Grok-4.1-Thinking DeepSearch</td>
-                  <td>52.49</td>
-                  <td>58.56</td>
-                  <td>46.43</td>
-                  <td>17.72</td>
-                  <td>60.65</td>
-                  <td>67.68</td>
-                  <td>57.58</td>
-                  <td>89.20</td>
-                  <td>80.43</td>
-                  <td>52.15</td>
-                  <td>47.04</td>
-                  <td>46.76</td>
-                  <td>5.75</td>
-                </tr>
-                <tr class="text-only">
-                  <td>Gemini-3-Pro Deep Research</td>
-                  <td>-</td>
-                  <td>58.52</td>
-                  <td>-</td>
-                  <td>14.96</td>
-                  <td>58.31</td>
-                  <td>66.88</td>
-                  <td>63.94</td>
-                  <td>88.50</td>
-                  <td>-</td>
-                  <td>-</td>
-                  <td>-</td>
-                  <td>-</td>
-                  <td>-</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="table-note">
-            <i class="fas fa-info-circle"></i>
-            Best scores are highlighted. Gemini-3-Pro generates text-only
-            reports and cannot be evaluated on VA metrics.
-          </p>
-        </div>
 
         <!-- Key Insights -->
         <div class="key-insights" data-aos="fade-up" data-aos-delay="200">
-          <h3 class="subsection-title">Key Insights</h3>
+          <h3 class="subsection-title">Key Findings from Our Paper</h3>
           <div class="insights-grid">
             <div class="insight-card">
               <div class="insight-icon"><i class="fas fa-trophy"></i></div>
               <h4>Strong Overall Performance</h4>
               <p>
-                TVIR-Agent variants achieve the strongest aggregate performance
-                among all evaluated systems, with TVIR-Agent (Claude-4.5-Sonnet)
-                obtaining the best Overall score.
+                TVIR-Agent (Claude-4.5-Sonnet) achieved the highest Overall score
+                in the original study, with <strong>74.44</strong> points.
               </p>
             </div>
             <div class="insight-card">
@@ -698,9 +558,8 @@
               </div>
               <h4>Text vs. Visual Gap</h4>
               <p>
-                Current systems remain much stronger at textual synthesis than
-                at integrating visual assets, highlighting a significant gap in
-                existing paradigms.
+                Perplexity Deep Research scored 68.95 on text and 53.46 on
+                visuals, a gap of <strong>15.49 points</strong>.
               </p>
             </div>
           </div>
@@ -790,7 +649,7 @@
     </section>
 
     <!-- Citation Section -->
-    <section id="citation" class="section section-alt">
+    <section id="citation" class="section">
       <div class="container">
         <h2 class="section-title" data-aos="fade-up">
           <i class="fas fa-quote-left"></i>
@@ -859,6 +718,8 @@
 
     <!-- Scripts -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="data/results.js"></script>
+    <script src="js/leaderboard.js"></script>
     <script src="js/main.js"></script>
   </body>
 </html>

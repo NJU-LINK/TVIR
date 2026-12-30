@@ -191,10 +191,12 @@ a:hover {
   transition: width var(--transition-base);
 }
 
+.nav-menu a.active,
 .nav-menu a:hover {
   color: var(--primary-color);
 }
 
+.nav-menu a.active::after,
 .nav-menu a:hover::after {
   width: 100%;
 }
@@ -843,74 +845,8 @@ a:hover {
 }
 
 /* ========================================
-   Results Section
+   Analysis
    ======================================== */
-.results-table-container {
-  margin: 2rem 0;
-}
-
-.table-wrapper {
-  overflow-x: auto;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-}
-
-.results-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: white;
-  font-size: 0.85rem;
-}
-
-.results-table th,
-.results-table td {
-  padding: 0.875rem 0.75rem;
-  text-align: center;
-  border-bottom: 1px solid var(--border-light);
-}
-
-.results-table th {
-  background: var(--bg-tertiary);
-  font-weight: 600;
-  color: var(--text-primary);
-  white-space: nowrap;
-}
-
-.results-table th:first-child,
-.results-table td:first-child {
-  text-align: left;
-  white-space: nowrap;
-}
-
-.results-table tbody tr:hover {
-  background: var(--bg-secondary);
-}
-
-.results-table .highlight-row {
-  background: linear-gradient(
-    90deg,
-    rgba(37, 99, 235, 0.05) 0%,
-    rgba(124, 58, 237, 0.05) 100%
-  );
-}
-
-.results-table .highlight-row:hover {
-  background: linear-gradient(
-    90deg,
-    rgba(37, 99, 235, 0.1) 0%,
-    rgba(124, 58, 237, 0.1) 100%
-  );
-}
-
-.results-table .text-only {
-  opacity: 0.7;
-}
-
-.results-table .best {
-  font-weight: 700;
-  color: var(--primary-color);
-}
-
 .table-note {
   margin-top: 1rem;
   font-size: 0.9rem;
@@ -1178,6 +1114,10 @@ a:hover {
    Responsive Design
    ======================================== */
 @media (max-width: 1024px) {
+  .nav-menu {
+    gap: 1rem;
+  }
+
   .motivation-content {
     grid-template-columns: 1fr;
   }
@@ -1194,6 +1134,8 @@ a:hover {
 
   .nav-menu {
     position: fixed;
+    max-height: calc(100dvh - 70px);
+    overflow-y: auto;
     top: 70px;
     left: 0;
     right: 0;
@@ -1251,15 +1193,6 @@ a:hover {
 
   .component-number {
     margin: 0 auto;
-  }
-
-  .results-table {
-    font-size: 0.75rem;
-  }
-
-  .results-table th,
-  .results-table td {
-    padding: 0.5rem 0.375rem;
   }
 }
 

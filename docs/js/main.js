@@ -4,7 +4,10 @@
 
 document.addEventListener("DOMContentLoaded", function () {
   // Initialize AOS (Animate on Scroll)
-  AOS.init({
+  if (!window.AOS) {
+    document.querySelectorAll("[data-aos]").forEach((el) => el.removeAttribute("data-aos"));
+  }
+  window.AOS?.init({
     duration: 800,
     easing: "ease-out-cubic",
     once: true,
@@ -16,9 +19,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Back to top button
   initBackToTop();
-
-  // Smooth scroll for anchor links
-  initSmoothScroll();
 
   // Copy BibTeX functionality
   initCopyBibtex();
@@ -35,39 +35,18 @@ function initNavigation() {
   const navMenu = document.querySelector(".nav-menu");
 
   if (navToggle && navMenu) {
-    navToggle.addEventListener("click", function () {
-      navMenu.classList.toggle("active");
+    function setOpen(open) {
+      navMenu.classList.toggle("active", open);
+      navToggle.setAttribute("aria-expanded", String(open));
+    }
 
-      // Toggle icon
-      const icon = navToggle.querySelector("i");
-      if (navMenu.classList.contains("active")) {
-        icon.classList.remove("fa-bars");
-        icon.classList.add("fa-times");
-      } else {
-        icon.classList.remove("fa-times");
-        icon.classList.add("fa-bars");
-      }
+    navToggle.addEventListener("click", () => setOpen(!navMenu.classList.contains("active")));
+    navMenu.addEventListener("click", () => setOpen(false));
+    document.addEventListener("click", (event) => {
+      if (!navToggle.contains(event.target) && !navMenu.contains(event.target)) setOpen(false);
     });
-
-    // Close menu when clicking on a link
-    const navLinks = navMenu.querySelectorAll("a");
-    navLinks.forEach((link) => {
-      link.addEventListener("click", function () {
-        navMenu.classList.remove("active");
-        const icon = navToggle.querySelector("i");
-        icon.classList.remove("fa-times");
-        icon.classList.add("fa-bars");
-      });
-    });
-
-    // Close menu when clicking outside
-    document.addEventListener("click", function (e) {
-      if (!navToggle.contains(e.target) && !navMenu.contains(e.target)) {
-        navMenu.classList.remove("active");
-        const icon = navToggle.querySelector("i");
-        icon.classList.remove("fa-times");
-        icon.classList.add("fa-bars");
-      }
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setOpen(false);
     });
   }
 }
@@ -113,38 +92,6 @@ function initBackToTop() {
       });
     });
   }
-}
-
-/**
- * Smooth Scroll for Anchor Links
- */
-function initSmoothScroll() {
-  const anchorLinks = document.querySelectorAll('a[href^="#"]');
-
-  anchorLinks.forEach((link) => {
-    link.addEventListener("click", function (e) {
-      const href = this.getAttribute("href");
-
-      if (href !== "#") {
-        e.preventDefault();
-
-        const target = document.querySelector(href);
-        if (target) {
-          const navbarHeight = document.querySelector(".navbar").offsetHeight;
-          const targetPosition =
-            target.getBoundingClientRect().top +
-            window.scrollY -
-            navbarHeight -
-            20;
-
-          window.scrollTo({
-            top: targetPosition,
-            behavior: "smooth",
-          });
-        }
-      }
-    });
-  });
 }
 
 /**
@@ -237,34 +184,6 @@ function initLazyLoad() {
       img.removeAttribute("data-src");
     });
   }
-}
-
-/**
- * Table Sorting (for results table)
- */
-function sortTable(tableId, columnIndex) {
-  const table = document.getElementById(tableId);
-  if (!table) return;
-
-  const tbody = table.querySelector("tbody");
-  const rows = Array.from(tbody.querySelectorAll("tr"));
-
-  const isNumeric = !isNaN(parseFloat(rows[0].cells[columnIndex].textContent));
-
-  rows.sort(function (a, b) {
-    const aValue = a.cells[columnIndex].textContent.trim();
-    const bValue = b.cells[columnIndex].textContent.trim();
-
-    if (isNumeric) {
-      return parseFloat(bValue) - parseFloat(aValue); // Descending for numbers
-    } else {
-      return aValue.localeCompare(bValue);
-    }
-  });
-
-  rows.forEach(function (row) {
-    tbody.appendChild(row);
-  });
 }
 
 /**
